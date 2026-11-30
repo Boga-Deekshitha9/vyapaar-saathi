@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+:root {
+  --vs-primary: #164e4a;
+  --vs-secondary: #23766d;
+  --vs-sage: #e5f0e9;
+  --vs-ivory: #f8f7f2;
+  --vs-card: #ffffff;
+  --vs-text: #20332f;
+  --vs-text-secondary: #718078;
+  --vs-saffron: #e6a23c;
+  --vs-border: #e7e9e3;
+  --vs-success: #36845b;
+  --vs-warning: #d99a38;
+  --vs-danger: #c85b52;
+}
+
+html,
+body {
+  background-color: var(--vs-ivory);
+  color: var(--vs-text);
+  font-family: "Manrope", "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes voicePulseRing {
+  0% {
+    transform: scale(0.96);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.24);
+    opacity: 0;
+  }
+}
+
+@keyframes waveBar {
+  0%,
+  100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-voice-ring {
+  animation: voicePulseRing 1.9s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-wave-bar {
+  animation: waveBar 0.9s ease-in-out infinite;
+  transform-origin: center;
+}

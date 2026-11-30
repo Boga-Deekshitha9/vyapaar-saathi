@@ -1,0 +1,33 @@
+# Placeholder Docker Compose configuration for future full-stack deployment.
+# Do not rely on this file for running the current frontend prototype.
+#
+# Planned services:
+# - frontend: Next.js application (port 3000)
+# - backend: Python FastAPI API (port 8000)
+# - db: PostgreSQL database (port 5432)
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: vyapaar_sathi_db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: vyapaar_sathi
+      POSTGRES_USER: vyapaar_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vyapaar_user -d vyapaar_sathi"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
